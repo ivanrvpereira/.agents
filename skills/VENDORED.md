@@ -76,4 +76,4 @@ Matt Pocock imports omit harness-specific `agents/openai.yaml` metadata.
 | minimalist-ui | on-demand | Leonxlnx/taste-skill-classics | skills/minimalist-skill | 5e08c9383dc4 | no | moved from leonxlnx/taste-skill; upstream ships the flag; agents/ not vendored |
 | redesign-existing-projects | on-demand | leonxlnx/taste-skill | skills/redesign-skill | b17742737e79 | yes | flag added for on-demand; retired upstream in 2.1.1 (merged into design-taste-frontend), so this copy is no longer maintained |
 
-_Local (non-vendored) skills are not listed here: adr-writing, code-review, crwl, git-commit, fable-safe-prompt, implementation-orchestrator, marp, oss-repo-review, supervisor._
+_Local (non-vendored) skills are not listed here: adr-writing, code-review, coordinator, crwl, git-commit, fable-safe-prompt, implementation-orchestrator, marp, oss-repo-review, supervisor._

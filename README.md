@@ -59,13 +59,14 @@ Skills copied from upstream repos are listed in [`skills/VENDORED.md`](skills/VE
 |-------|--------|-------------|
 | [`adr-writing`](skills/auto/adr-writing/SKILL.md) | auto | Decide whether a decision needs an ADR, then write, amend, or supersede it |
 | [`code-review`](skills/auto/code-review/SKILL.md) | auto | Review a change against repo standards and its originating spec |
+| [`coordinator`](skills/on-demand/coordinator/SKILL.md) | on-demand | Own one branch of work: size it, assess before building, delegate, verify, and report to the supervisor |
 | [`crwl`](skills/auto/crwl/SKILL.md) | auto | Crawl and extract web content with the Crawl4AI CLI |
 | [`git-commit`](skills/auto/git-commit/SKILL.md) | auto | Focused Conventional Commits |
 | [`fable-safe-prompt`](skills/on-demand/fable-safe-prompt/SKILL.md) | on-demand | Rewrite Fable prompts so they are clearer and policy-aligned |
-| [`implementation-orchestrator`](skills/on-demand/implementation-orchestrator/SKILL.md) | on-demand | Implement an approved plan through delegated workers on step branches, commit-range review, independent verification, and one commit per step |
+| [`implementation-orchestrator`](skills/on-demand/implementation-orchestrator/SKILL.md) | on-demand | Workflow on top of `coordinator`: build an approved plan with several steps through step branches, per-step review, independent verification, and one commit per step |
 | [`marp`](skills/on-demand/marp/SKILL.md) | on-demand | Slide presentations from Markdown |
 | [`oss-repo-review`](skills/on-demand/oss-repo-review/SKILL.md) | on-demand | Audit a GitHub repository against open-source security practices |
-| [`supervisor`](skills/on-demand/supervisor/SKILL.md) | on-demand | Conduct implementation orchestrators across assignments through Rex and pi-intercom |
+| [`supervisor`](skills/on-demand/supervisor/SKILL.md) | on-demand | Conduct coordinator branches for any work (questions, assessments, fixes, features) through Rex and pi-intercom |
 
 ## Adding a new skill
 
