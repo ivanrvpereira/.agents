@@ -118,6 +118,7 @@ On top of repo documentation, the Standards axis always carries the **smell base
 - **Refused Bequest** — a subclass/implementer ignores or overrides most inherited behavior. → drop inheritance and use composition.
 - **Reinvented Stdlib** — hand-rolled logic the standard library already ships. → name the exact stdlib function and replace.
 - **Needless Dependency** — a new dependency or custom code doing what the platform/runtime already provides. → name the native feature; prefer zero deps.
+- **Excuse Comment** — a comment that stands in for a fix: a lint or type suppression with no reason, a TODO on code the change touches, or a note calling a problem known, pre-existing, or out of scope. → fix the code; if the fix is out of scope, drop the comment and raise a Human callout.
 
 ### 4. Spawn both sub-agents in parallel
 
