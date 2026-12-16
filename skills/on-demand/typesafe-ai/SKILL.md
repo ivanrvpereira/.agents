@@ -1,6 +1,7 @@
 ---
 name: typesafe-ai
 license: MIT
+disable-model-invocation: true
 description: >
   TypeSafe integration craft for System One models (sometimes called Decision Models) such as Jev,
   which answer typed questions about text, images, and application state with calibrated
