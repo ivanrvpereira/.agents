@@ -53,20 +53,20 @@ Delegate a task only when all four tests hold:
 - **Verifiable:** you can cheaply confirm the result with a diff, a test, or a cited line.
 - **Worth it:** doing it yourself would take many steps, or flood your context with material you need only a conclusion from.
 
-The best fit is read-only reconnaissance with `scout` or `researcher`. Run independent scouts in parallel. Implementation with clear boundaries can go to `worker`. Workers that edit the same files run one at a time, and a parallel writer gets its own worktree. Requirements, architecture, acceptance criteria, and the final review stay with you.
+The best fit is read-only reconnaissance with `scout` or `researcher`. Run independent scouts in parallel. When you split work into slices, name every slice: a slice with no result is a gap, not a pass. When several children race on the same brief, state the pick rule (first to pass, rank all, or best of) before launch. Implementation with clear boundaries can go to `worker`. Workers that edit the same files run one at a time, and a parallel writer gets its own worktree. Requirements, architecture, acceptance criteria, and the final review stay with you.
 
 Every child starts cold. Each brief states:
 
 1. The goal and why it matters.
 2. The exact scope: the files or areas it may touch, and what is off-limits.
 3. What you already know, so it does not rediscover it.
-4. The acceptance criteria and the commands that prove them.
+4. The acceptance criteria and the commands that prove them. A child that checks or measures gets the exact commit and method, and its result repeats both.
 5. "Do not expand scope. Report problems instead of working around them."
-6. What to return: conclusions with `path:line` evidence, not raw dumps.
+6. What to return: a verdict of PASS, ISSUES, or BLOCKED, then every issue it can prove, not only the first, with `path:line` evidence, not raw dumps.
 
 Read the installed `pi-subagents` skill for the tool syntax. Run children in the background, and let their completion wake you. Children ask you through `contact_supervisor`, and you answer with `subagent_supervisor`.
 
-A child's report is a claim, not evidence. Read its diff, check its citations, and read its last test run. If the result is poor, say why, then fix it yourself or brief the task again with a tighter scope or a stronger model. You alone declare the work complete.
+A child's report is a claim, not evidence. Read its diff, check its citations, and read its last test run. If the result is poor, say why, then fix it yourself or brief the task again with a tighter scope or a stronger model. A result without the commit or method its brief named gets one more brief; after a second miss, report a gap. You alone declare the work complete.
 
 End a turn with work left only when a child or a reply will wake you.
 

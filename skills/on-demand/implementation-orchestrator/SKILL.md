@@ -32,10 +32,10 @@ A step is **ready** when every step it depends on is integrated. Run ready steps
 
 1. **Implement.** Create the step branch from the feature branch tip and record that tip as the step's **base**. Start a worker that follows the `implement` skill as a delegated worker and commits on the step branch. In Pi, pass `skill: "implement"` and confirm the launch reports no missing-skill warning; otherwise give the skill's absolute path in the brief. Project checks must pass before it reports.
 2. **Review.** Run the `code-review` skill on the commit range `<base>..<step head>`, against the plan and the step's acceptance criteria; supply both so it does not stop to ask. Its Standards and Spec reviewers run as two parallel read-only subagents with fresh contexts. Reviewers report the commit, the violated requirement, and the evidence; they do not edit.
-3. **Fix.** Act only on findings that survive code-review's verify step. Record Human callouts covered by recorded approvals in the progress record; escalate the rest. Resume the implementer, or start a fresh one with the same brief, to add fix commits on the step branch, including removal of confirmed unnecessary complexity. If the fixes change behavior, review the fix range `<previous head>..<new head>` again. The worker that applies fixes never reviews its own changes.
+3. **Fix.** Act only on findings that survive code-review's verify step. Log Human callouts covered by recorded approvals in the decision log; escalate the rest. Resume the implementer, or start a fresh one with the same brief, to add fix commits on the step branch, including removal of confirmed unnecessary complexity. If the fixes change behavior, review the fix range `<previous head>..<new head>` again. The worker that applies fixes never reviews its own changes.
 4. **Verify independently.** Read the step's full diff, run the project checks, and exercise the actual behavior: acceptance criteria, relevant failure paths, regressions. Tie evidence to the exact commit verified.
 5. **Integrate**, one step at a time. If the feature branch moved past the step's base, have the step's worker merge the feature branch tip into the step branch and resolve conflicts, then rerun the checks and re-verify what the merge touched. Squash the step onto the feature branch as one conventional commit containing only its changes, and inspect the staged diff. Never commit the progress record or the plan. Do not push.
-6. **Report and continue.** Update the progress record, send one line on what now works and how it was verified, and start any newly ready steps without waiting for acknowledgment.
+6. **Report and continue.** Update the progress record, add a decision-log row with the step's result and evidence, send one line on what now works and how it was verified, and start any newly ready steps without waiting for acknowledgment.
 
 Return failures to the appropriate worker and repeat the relevant part of the loop. Never weaken checks to obtain a pass; record any baseline exception explicitly.
 
@@ -43,13 +43,16 @@ Return failures to the appropriate worker and repeat the relevant part of the lo
 
 Besides the coordinator's brief contents, give each worker its worktree, step branch and base, and a report limit. Point to the plan and progress record instead of copying them.
 
-Workers commit only on their step branch. They never push, integrate into the feature branch, or change the plan, project instructions, progress record, or environment configuration. Put these limits in every brief.
+Workers commit only on their step branch. They never push, integrate into the feature branch, or change the plan, project instructions, progress record, decision log, or environment configuration. Put these limits in every brief.
 
 If a worker fails, inspect its state and commits before resuming or replacing it, and pass on what has already been ruled out. In Pi, keep the feature's runs in one mission.
 
-## Progress record
+## Progress record and decision log
 
-Use the project's designated progress record, else the Pi mission record, else `PROGRESS.md`. Keep a file-based record out of git: ignore it, never force-add it, and ask before untracking one that is already tracked. Keep it short and current: step status, step branch and base, decisions and reasons, verified learnings, evidence paths. Replace stale lines instead of appending a diary.
+Keep two files. The progress record holds the current state, and the decision log holds the history.
+
+- **Progress record:** use the project's designated one, else the Pi mission record, else `PROGRESS.md`. Keep a file-based record out of git: ignore it, never force-add it, and ask before untracking one that is already tracked. Keep it short and current: step status, step branch and base, and the decision log's path. Replace stale lines.
+- **Decision log:** follow the [show-me-your-work](../show-me-your-work/SKILL.md) skill. Add a row for each step result, fix round, revert, blocker, and decision with its reason and evidence. Never copy rows into the progress record.
 
 After compaction or restart, read the record, then check live workers, worktrees, and step branches before continuing. Saved context alone does not prove a worker is still running.
 
@@ -57,4 +60,4 @@ After compaction or restart, read the record, then check live workers, worktrees
 
 After the last step, exercise the complete user workflow and rerun the project checks on the feature branch. Passing steps do not prove they work together.
 
-Report with the coordinator's report, adding a short walkthrough of the complete workflow and the evidence paths. Remove the worktrees and step branches you created once their steps are integrated. A step is complete only after its verification and its integration commit.
+Run the decision log's audit and its review by another vendor's model. Then report with the coordinator's report, adding a short walkthrough of the complete workflow, the decision log's path, and its Attention section. Remove the worktrees and step branches you created once their steps are integrated. A step is complete only after its verification and its integration commit.
