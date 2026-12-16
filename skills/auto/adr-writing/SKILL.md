@@ -17,8 +17,8 @@ Start from the template: one to three sentences of context, choice, and reason. 
 
 Name a rejected alternative by its idea and why it lost, never by its interface. An agent that later finds a signature like `undo_operation(id)` in an ADR reads it as something to build.
 
-## 3. Amend or supersede
+## 3. Replace
 
-Leave the old ADR's body as written. Set its `Status` to `superseded by ADR-NNNN`, and when only part of it changed, add one line under the title that says what still holds. Then search the other docs (specs, `AGENTS.md`, README) for the replaced names and update them.
+When a decision changes, follow "When a decision changes" in ADR-FORMAT.md: the new ADR lists the old approach under Considered Options, and the old ADR is deleted. When only part of it changed, carry what still holds into the new ADR. Then search the other docs (specs, `AGENTS.md`, README) for the replaced names and update them.
 
 When new work contradicts an existing ADR, say so explicitly ("Contradicts ADR-0007, but worth reopening because…") rather than silently overriding it.
